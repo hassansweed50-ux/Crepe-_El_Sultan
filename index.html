@@ -439,24 +439,6 @@
 
     .welcome p { font-size: 1.08rem; margin: 14px 0 0; opacity: .95; }
 
-    .restaurant-info {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 9px;
-      max-width: 950px;
-      margin: 20px auto 0;
-    }
-
-    .restaurant-info span {
-      padding: 8px 13px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 999px;
-      background: rgba(255,255,255,.14);
-      font-size: .88rem;
-      font-weight: bold;
-    }
-
     .closed-notice {
       display: none;
       background: #fff3cd;
@@ -1547,6 +1529,89 @@
       color: rgba(255, 247, 233, .7);
     }
 
+    /* ===== قسم التواصل والتوصيل في الفوتر ===== */
+    .footer-contact {
+      max-width: 1000px;
+      margin: 0 auto 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 247, 233, .15);
+    }
+
+    .footer-contact-title {
+      margin: 0 0 18px;
+      font-size: 1.3rem;
+      color: var(--cream);
+    }
+
+    .footer-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: rgba(255, 247, 233, .07);
+      border: 1px solid rgba(255, 247, 233, .14);
+      border-radius: 14px;
+      padding: 18px 14px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 138, 24, .55);
+    }
+
+    .contact-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--red);
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .contact-card h4 {
+      margin: 0 0 6px;
+      color: var(--orange);
+      font-size: .98rem;
+    }
+
+    .contact-card p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: rgba(255, 247, 233, .92);
+    }
+
+    .contact-phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-phones a {
+      color: var(--cream);
+      font-weight: bold;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .contact-phones a:hover { color: var(--orange); }
+    .phone-sep { color: rgba(255, 247, 233, .55); }
+
+    @media (max-width: 520px) {
+      .footer-contact { margin-bottom: 20px; padding-bottom: 18px; }
+      .footer-contact-title { font-size: 1.1rem; }
+      .footer-contact-grid { grid-template-columns: 1fr; gap: 10px; }
+      .contact-card { padding: 14px 12px; }
+      .contact-icon { width: 42px; height: 42px; font-size: 19px; }
+    }
+
     @media (max-width: 520px) {
       .hero { min-height: 245px; padding: 18px 17px 33px; }
       .welcome { margin-top: 37px; }
@@ -1556,8 +1621,6 @@
       .gift-btn { width: 42px; height: 42px; font-size: 20px; }
       .cart-toggle { padding: 9px 11px; font-size: .85rem; }
       .food-image { height: 135px; }
-      .restaurant-info { gap: 7px; }
-      .restaurant-info span { width: 100%; border-radius: 10px; font-size: .8rem; }
       .closed-notice { margin: -10px 10px 15px; padding: 15px; }
       .closed-notice h3 { font-size: 1.05rem; }
       .vodafone-cash-section { padding: 15px; }
@@ -1616,13 +1679,6 @@
     <div class="welcome">
       <h1>أهلاً بكم في مطعم السلطان</h1>
       <p>أشهى الوجبات المحضّرة خصيصاً من أجلكم</p>
-
-      <div class="restaurant-info">
-        <span>🛵 خدمة التوصيل متاحة</span>
-        <span>📍 الشرقية / مركز أبو حماد / كفر عياد / منزل العمدة</span>
-        <span>📞 01008136174 - 01204857565</span>
-        <span>🕒 يومياً من 3 مساءً حتى 3 صباحاً (ما عدا الأحد)</span>
-      </div>
     </div>
   </header>
 
@@ -1876,6 +1932,40 @@
   </div>
 
   <footer class="site-footer">
+    <div class="footer-contact">
+      <h3 class="footer-contact-title">📞 التواصل والتوصيل</h3>
+
+      <div class="footer-contact-grid">
+        <div class="contact-card">
+          <span class="contact-icon">🛵</span>
+          <h4>خدمة التوصيل</h4>
+          <p>خدمة التوصيل متاحة مجانا</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">📍</span>
+          <h4>العنوان</h4>
+          <p>الشرقية / مركز أبو حماد / كفر عياد / منزل العمدة</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">🕒</span>
+          <h4>مواعيد العمل</h4>
+          <p>يومياً من 3 مساءً حتى 3 صباحاً (ما عدا الأحد)</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">📞</span>
+          <h4>أرقام الهاتف</h4>
+          <p class="contact-phones">
+            <a href="tel:01008136174" dir="ltr">01008136174</a>
+            <span class="phone-sep">-</span>
+            <a href="tel:01204857565" dir="ltr">01204857565</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
     <div class="footer-content">
       <div class="footer-icons">
         <a href="https://wa.me/201204857565" target="_blank" rel="noopener" class="footer-icon" title="واتساب" aria-label="تواصل عبر واتساب">
@@ -1933,9 +2023,9 @@
       pizzaMeat: "pizza.jpeg",
       pizzaCheese: "piza cheez.jpeg",
 
-      extrasPotatoPacket: "باكت بطاطس.png",
-      extrasCheddarSauce: "شيدر.png",
-      extrasKetchup: "كاتشب.png",
+      extrasPotatoPacket: "bacet.png",
+      extrasCheddarSauce: "sheder.png",
+      extrasKetchup: "catchp.png",
 
       drinks: "drink.png",
       pepsi: "pepsi.png",
